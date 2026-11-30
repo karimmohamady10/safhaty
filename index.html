@@ -2,36 +2,66 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>صفحتي: مولّد صفحة خدمات فريلانسر جاهزة لجوجل (نموذج أولي)</title>
 <meta name="description" content="ادخل بيانات خدمتك واحصل على صفحة HTML جاهزة لمحركات البحث مع JSON-LD وsitemap وفحص SEO. نموذج أولي.">
+<meta name="theme-color" content="#0b3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--g:#0a7d5a;--d:#12212f;--b:#dde4ec}*{box-sizing:border-box}
-body{font-family:Tahoma,Arial,sans-serif;margin:0;color:var(--d);background:#f4f7fa;line-height:1.8}
-header.hero{background:linear-gradient(135deg,#0b3b2e,#0a7d5a);color:#fff;padding:48px 20px;text-align:center}
-.hero h1{margin:0 0 8px;font-size:2rem}.hero p{max-width:640px;margin:8px auto}
-.badge{display:inline-block;background:#ffffff30;border-radius:20px;padding:2px 14px;font-size:.85rem}
-main{max-width:1000px;margin:auto;padding:20px}
-section{background:#fff;border:1px solid var(--b);border-radius:14px;padding:20px;margin:16px 0}
-h2{margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-label{display:block;font-weight:700;font-size:.9rem;margin-top:8px}
-input,textarea,select{width:100%;padding:9px;border:1px solid #b9c5d2;border-radius:8px;font:inherit}
-textarea{min-height:70px}.row{display:grid;grid-template-columns:1fr 1fr 2fr;gap:8px}
-button,.btn{background:var(--g);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;cursor:pointer;margin:6px 4px 0 0}
-button.sec{background:#fff;color:var(--g);border:1px solid var(--g)}
-.err{color:#b00020;font-weight:700}.ok{color:var(--g)}.bad{color:#b00020}
-pre{background:#0f1b26;color:#d8f5e8;padding:12px;border-radius:8px;overflow:auto;direction:ltr;text-align:left;max-height:260px;font-size:.8rem}
-iframe{width:100%;height:420px;border:1px solid var(--b);border-radius:8px;background:#fff}
-.score{font-size:2.4rem;font-weight:700;color:var(--g)}
-.price{font-size:1.5rem;font-weight:700;color:var(--g)}
-.note{background:#fff8e1;border:1px solid #f0d27a;border-radius:8px;padding:10px;font-size:.9rem}
-table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--b);padding:6px;text-align:right}
+:root{--g:#0f9d74;--gd:#0a6e51;--ink:#0e1b2a;--mut:#5b6b7c;--line:#e3e9f0;--bg:#f6f8fb;--card:#fff;--acc:#f5b942}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:Cairo,Tahoma,Arial,sans-serif;margin:0;color:var(--ink);background:var(--bg);line-height:1.8;font-size:16px}
+.wrap{max-width:1040px;margin:auto;padding:0 18px}
+header.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:64px 0 120px;background:radial-gradient(1200px 500px at 80% -10%,#14b88a55,transparent),radial-gradient(800px 400px at 0% 100%,#f5b94233,transparent),linear-gradient(160deg,#062b21,#0a5c45 60%,#0f9d74)}
+.badge{display:inline-block;background:#ffffff1f;border:1px solid #ffffff40;border-radius:99px;padding:4px 16px;font-size:.85rem;backdrop-filter:blur(6px)}
+.hero h1{margin:18px auto 12px;font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.35;font-weight:800;max-width:800px}
+.hero h1 span{color:var(--acc)}
+.hero p{max-width:620px;margin:0 auto 26px;font-size:1.1rem;color:#d7f3e8}
+.cta{display:inline-block;background:var(--acc);color:#2b1d00;font-weight:700;text-decoration:none;border-radius:12px;padding:13px 30px;box-shadow:0 8px 24px #0004;transition:.2s}
+.cta:hover{transform:translateY(-2px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+.chips span{background:#ffffff14;border:1px solid #ffffff2e;border-radius:99px;padding:3px 14px;font-size:.88rem}
+main{margin-top:-70px;position:relative}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;margin:0 0 22px;box-shadow:0 10px 30px #0e1b2a0d}
+h2{margin:0 0 14px;font-size:1.5rem;font-weight:800;display:flex;align-items:center;gap:10px}
+h2:before{content:"";width:6px;height:1.3em;border-radius:4px;background:linear-gradient(var(--g),var(--acc))}
+h3{margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px;color:#27384a}
+input,textarea,select{width:100%;padding:11px 13px;border:1.5px solid #cfd9e4;border-radius:12px;font:inherit;background:#fbfcfe;transition:.15s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 4px #0f9d7425;background:#fff}
+textarea{min-height:92px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr 2fr;gap:8px;margin-bottom:8px}
+button{background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;border:0;border-radius:12px;padding:12px 24px;font:inherit;font-weight:700;cursor:pointer;margin:14px 0 0 8px;transition:.2s}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 16px #0f9d7440}
+button.sec{background:#fff;color:var(--gd);border:1.5px solid var(--g)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.err{color:#b00020;font-weight:700;margin-top:10px}.ok{color:var(--gd)}.bad{color:#b00020}
+#checks{list-style:none;padding:0;margin:8px 0}#checks li{padding:3px 0;font-size:.95rem}
+pre{background:#0c1722;color:#c9f3e2;padding:14px;border-radius:12px;overflow:auto;direction:ltr;text-align:left;max-height:260px;font-size:.8rem}
+iframe{width:100%;height:420px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.score{font-size:3rem;font-weight:800;color:var(--g);line-height:1.2}
+.price{font-weight:800;color:var(--gd)}
+.note{background:#fff8e1;border:1px solid #f0d27a;border-radius:12px;padding:10px 14px;font-size:.9rem;margin-top:12px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:480px}
+th{background:#eef5f2;color:var(--gd)}td,th{border-bottom:1px solid var(--line);padding:10px 12px;text-align:right}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fbfdfc}
+.card b{display:block;font-size:1.05rem}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
+.steps li:before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center}
+footer{text-align:center;color:var(--mut);font-size:.88rem;padding:10px 0 40px}
+@media(max-width:640px){header.hero{padding:44px 0 100px}section{padding:18px;border-radius:16px}.row{grid-template-columns:1fr 1fr}.row input:last-child{grid-column:1/-1}button{width:100%;margin-left:0}}
 </style></head><body>
-<header class="hero"><span class="badge">نموذج أولي للعرض، مش منتج منشور</span>
-<h1>صفحتي: صفحة خدماتك جاهزة لجوجل في 5 دقايق</h1>
-<p>للفريلانسر العربي اللي عايز عملاء من نتائج البحث من غير إعلانات ولا عمولة منصة. ادخل بياناتك، واستلم صفحة HTML كاملة + JSON-LD + sitemap + فحص SEO.</p></header>
-<main>
+<header class="hero"><div class="wrap"><span class="badge">نموذج أولي للعرض، مش منتج منشور</span>
+<h1>صفحة خدماتك <span>جاهزة لجوجل</span> في 5 دقايق</h1>
+<p>للفريلانسر العربي اللي عايز عملاء من نتائج البحث من غير إعلانات ولا عمولة منصة. ادخل بياناتك، واستلم صفحة HTML كاملة + JSON-LD + sitemap + فحص SEO.</p>
+<a class="cta" href="#tool">جرّب الأداة الآن</a>
+<div class="chips"><span>HTML كامل</span><span>JSON-LD</span><span>sitemap + robots</span><span>فحص SEO</span></div></div></header>
+<main class="wrap">
 <section><h2>المشكلة</h2>
 <p>المنصات بتاخد عمولة (خمسات 1$ لكل 5$ حسب صفحتها الرسمية). كتير من الفريلانسرز عندهم بروفايل على منصة بس مفيش صفحة مملوكة ليهم تظهر في جوجل. <b>الأداة بتحل جزء واحد بس: إنتاج صفحة سليمة تقنيا. هي لا تضمن ترتيب ولا زيارات.</b></p></section>
 
-<section><h2>جرّب الأداة</h2>
+<section id="tool"><h2>جرّب الأداة</h2>
 <div class="grid">
 <div><label>اسمك</label><input id="name" value="أحمد سمير (بيانات تجريبية)">
 <label>الخدمة</label><input id="service" value="تصميم صفحات هبوط">
@@ -59,14 +89,14 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--b);paddin
 <h3>JSON-LD</h3><pre id="ld"></pre></section>
 
 <section><h2>نموذج العمل (فرضيات تحتاج اختبار)</h2>
-<table><tr><th>الباقة</th><th>السعر المقترح (فرضية)</th><th>المحتوى</th></tr>
+<div class="tw"><table><tr><th>الباقة</th><th>السعر المقترح (فرضية)</th><th>المحتوى</th></tr>
 <tr><td>مجاني</td><td>0</td><td>توليد صفحة واحدة وتنزيلها</td></tr>
 <tr><td>Pro</td><td class="price">9$ مرة واحدة (فرضية)</td><td>3 صفحات خدمات + كلمات بحث + قوالب</td></tr>
-<tr><td>إعداد كامل</td><td class="price">29$ (فرضية)</td><td>إعداد الصفحة ونشرها على استضافة مجانية + ربط Search Console</td></tr></table>
+<tr><td>إعداد كامل</td><td class="price">29$ (فرضية)</td><td>إعداد الصفحة ونشرها على استضافة مجانية + ربط Search Console</td></tr></table></div>
 <p class="note">الأسعار لم تُختبر مع عملاء. الخطوة الأولى اختبار الاستعداد للدفع قبل أي بناء إضافي.</p></section>
-<section><h2>أول 10 عملاء (خطة، لم تُنفذ)</h2><ol>
+<section><h2>أول 10 عملاء (خطة، لم تُنفذ)</h2><ol class="steps">
 <li>تجهيز 3 صفحات نموذجية حقيقية لفريلانسرز تعرفهم بإذنهم.</li><li>عرض مجاني على 10 فريلانسرز من معارفك المباشرين مقابل رأي وتجربة.</li><li>منشور واحد في مجتمع تتواجد فيه بقواعد المجتمع.</li><li>تحويل أول 3 تجارب لحالات نجاح موثقة بإذن أصحابها.</li><li>قياس: كام واحد نشر الصفحة، وكام ظهر في Search Console بعد 4 أسابيع.</li></ol></section>
-</main>
+</main><footer>صفحتي، نموذج أولي. لا يضمن ترتيبًا ولا زيارات.</footer>
 <script src="core.js"></script>
 <script>
 const $=id=>document.getElementById(id);let last=null;
