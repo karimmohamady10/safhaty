@@ -95,6 +95,67 @@ ${faq}
     return html;
   }
 
+  // نسخة بلوجر: جسم فقط، كل التنسيق inline، بدون سكريبت خارجي. JSON-LD اختياري داخل الجسم
+  function buildBlogger(d) {
+    const wa = 'https://wa.me/' + String(d.whatsapp).replace(/\D/g,'') + '?text=' + encodeURIComponent('أهلاً ' + d.name + '، عايز أسأل عن ' + d.service);
+    const btn = 'display:inline-block;background:#0a7d5a;color:#ffffff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold';
+    const box = 'background:#ffffff;border:1px solid #dde4ec;border-radius:12px;padding:16px';
+    const pk = (d.packages||[]).filter(p=>p.name && p.price!=='').map(p => `<div style="${box}"><h3 style="margin:0 0 6px">${esc(p.name)}</h3><p style="font-size:1.4em;font-weight:bold;color:#0a7d5a;margin:0 0 6px">${esc(p.price)} ${esc(d.currency||'USD')}</p><p style="margin:0 0 10px">${esc(p.desc||'')}</p><a style="${btn}" href="${esc(wa)}" rel="noopener">اطلب الباقة</a></div>`).join('\n');
+    const faq = (d.faq||[]).filter(f=>f.q&&f.a).map(f => `<details style="background:#ffffff;border:1px solid #dde4ec;border-radius:8px;padding:10px 14px;margin:8px 0"><summary style="cursor:pointer;font-weight:bold">${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n');
+    const proof = (d.proof||[]).filter(Boolean).map(u => `<li><a href="${esc(u)}" rel="noopener">${esc(u)}</a></li>`).join('');
+    return `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;line-height:1.8;color:#1b2430;text-align:right">
+<p>${esc(d.about||'')}</p>
+<p><a style="${btn}" href="${esc(wa)}" rel="noopener">كلمني على واتساب</a></p>
+<h2>الباقات والأسعار</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+${pk}
+</div>
+${proof ? '<h2>أعمال سابقة</h2><ul>' + proof + '</ul>' : ''}
+<h2>أسئلة شائعة</h2>
+${faq}
+<p style="color:#5b6b7c">${esc(d.name)} - ${esc(d.place)}</p>
+<script type="application/ld+json">
+${jsonLd(d)}
+</script>
+</div>`;
+  }
+
+  // قالب بلوجر كامل (XML): الصفحة الرئيسية للمدونة = الصفحة المولّدة، وباقي الروابط تعرض مشاركات بلوجر العادية
+  function buildBloggerTemplate(d) {
+    const body = buildBlogger(d).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
+    const ld = jsonLd(d);
+    return `<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<title><data:blog.pageTitle/></title>
+<b:include data='blog' name='all-head-content'/>
+<script type='application/ld+json'><![CDATA[
+${ld}
+]]></script>
+<b:skin><![CDATA[
+body{margin:0;background:#f7f9fb;font-family:Tahoma,Arial,sans-serif}
+.safhaty-wrap{max-width:860px;margin:auto;padding:24px}
+.navbar,.Navbar{display:none}
+]]></b:skin>
+</head>
+<body>
+<div class='safhaty-wrap'>
+<b:if cond='data:blog.url == data:blog.homepageUrl'>
+<h1 style='font-size:1.9em'>${esc(d.service)} في ${esc(d.place)}</h1>
+${body}
+<b:else/>
+<b:section class='main' id='main' showaddelement='no'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='1'/>
+</b:section>
+</b:if>
+</div>
+</body>
+</html>
+`;
+  }
+
   function sitemap(d) {
     const url = 'https://' + d.domain.replace(/^https?:\/\//,'').replace(/\/$/,'') + '/';
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${esc(url)}</loc></url>\n</urlset>\n`;
@@ -108,7 +169,7 @@ ${faq}
     const errors = validate(d);
     if (errors.length) return { errors };
     const html = buildPage(d);
-    return { errors: [], html, jsonld: jsonLd(d), sitemap: sitemap(d), robots: robots(d), keywords: keywordIdeas(d), seo: seoScore(d, html) };
+    return { errors: [], html, jsonld: jsonLd(d), blogger: buildBlogger(d), bloggerTpl: buildBloggerTemplate(d), title: title(d), sitemap: sitemap(d), robots: robots(d), keywords: keywordIdeas(d), seo: seoScore(d, html) };
   }
   const api = { generate, validate, slug };
   if (typeof module !== 'undefined') module.exports = api; else root.SeoCore = api;
