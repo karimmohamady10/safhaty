@@ -79,6 +79,7 @@ footer{text-align:center;color:var(--mut);font-size:.88rem;padding:10px 0 40px}
 في تعديلات؟ | تعديلين مجانا.
 بتشتغل على ووردبريس؟ | لا، HTML/CSS.</textarea>
 <button id="go">ولّد الصفحة</button><button class="sec" id="dl" disabled>نزّل index.html</button><button class="sec" id="dls" disabled>نزّل sitemap + robots</button>
+<button class="sec" id="bl" disabled>نسخة بلوجر</button><button class="sec" id="blt" disabled>قالب بلوجر كامل (XML)</button>
 <div id="errs" class="err"></div></section>
 
 <section id="out" hidden><h2>النتيجة</h2>
@@ -86,6 +87,14 @@ footer{text-align:center;color:var(--mut);font-size:.88rem;padding:10px 0 40px}
 <div class="note">الدرجة فحص بنية الصفحة فقط (عناوين، وصف، بيانات منظمة...). مش توقع لترتيب جوجل.</div></div>
 <div><h3>معاينة</h3><iframe id="prev" sandbox></iframe></div></div>
 <h3>أفكار كلمات بحث (اقتراحات للتحقق)</h3><table id="kw"></table>
+<div id="blbox" hidden><h3>نسخة بلوجر (HTML جاهز للصق)</h3>
+<h3>الطريقة 1: صفحة ثابتة في بلوجر (الأسهل)</h3>
+<ol class="steps"><li>اضغط "انسخ الكود" تحت.</li><li>في بلوجر: الصفحات (Pages) ثم صفحة جديدة، وغيّر المحرر لـ "عرض HTML" من الأيقونة اللي فوق.</li><li>الصق الكود، واكتب عنوان الصفحة (المقترح تحت)، وانشر. لو عايزها الرئيسية: الإعدادات ثم الصفحة الرئيسية المخصصة.</li></ol>
+<h3>الطريقة 2: قالب كامل للمدونة (XML)</h3>
+<ol class="steps"><li>اضغط "قالب بلوجر كامل (XML)" لتنزيل ملف safhaty-blogger-template.xml.</li><li>في بلوجر: المظهر (Theme) ثم السهم جنب "تخصيص" واختار "نسخ احتياطي/استعادة" وارفع الملف. (احفظ نسخة من قالبك الحالي الأول.)</li><li>الصفحة الرئيسية للمدونة هتعرض صفحتك، وباقي المشاركات تظهر عادي.</li></ol>
+<textarea id="bltxt" readonly style="direction:ltr;text-align:left;min-height:180px;font-family:monospace;font-size:.8rem"></textarea>
+<button id="blcopy">انسخ الكود</button> <span id="blmsg" class="ok"></span>
+<div class="note">الكود صفحة كاملة بتنسيق inline وبدون سكريبت خارجي. بلوجر ممكن يشيل وسم JSON-LD في بعض الحالات، والصفحة تشتغل عادي من غيره. عنوان الصفحة اكتبه في خانة العنوان بنفسك (الاقتراح: <span id="bltitle"></span>).</div></div>
 <h3>JSON-LD</h3><pre id="ld"></pre></section>
 
 <section><h2>نموذج العمل (فرضيات تحتاج اختبار)</h2>
@@ -110,7 +119,13 @@ $('out').hidden=false;$('score').textContent=r.seo.score+' / 100';
 $('checks').innerHTML=r.seo.checks.map(c=>`<li class="${c.ok?'ok':'bad'}">${c.ok?'✓':'✗'} ${c.label}${c.ok?'':' - '+c.tip}</li>`).join('');
 $('prev').srcdoc=r.html;$('ld').textContent=r.jsonld;
 $('kw').innerHTML='<tr><th>الكلمة</th><th>النية</th></tr>'+r.keywords.map(k=>`<tr><td>${k.keyword}</td><td>${k.intent}</td></tr>`).join('');
-$('dl').disabled=$('dls').disabled=false};
+$('dl').disabled=$('dls').disabled=$('bl').disabled=$('blt').disabled=false;$('blbox').hidden=true};
 $('dl').onclick=()=>dlf('index.html',last.html,'text/html');
 $('dls').onclick=()=>{dlf('sitemap.xml',last.sitemap,'application/xml');dlf('robots.txt',last.robots,'text/plain')};
 </script></body></html>
+
+<script>
+$('bl').onclick=()=>{$('blbox').hidden=false;$('bltxt').value=last.blogger;$('bltitle').textContent=last.title;$('blbox').scrollIntoView({behavior:'smooth'})};
+$('blt').onclick=()=>dlf('safhaty-blogger-template.xml',last.bloggerTpl,'application/xml');
+$('blcopy').onclick=async()=>{const t=$('bltxt');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}$('blmsg').textContent='تم النسخ';setTimeout(()=>$('blmsg').textContent='',3000)};
+</script>
